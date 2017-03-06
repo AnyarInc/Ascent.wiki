@@ -6,7 +6,7 @@ This approach is extremely powerful when designing large, modular simulations.
 
 This code is also in the examples folder of the Ascent repository: modular-spring-damper
 
-> **Important**
+> **Important**  
 > When solving modular systems, odeint systems cannot be used without copying the state vector within the simulation loop. Do not simply swap an Ascent integrator with an odeint integrator, as the odeint integrator will not get the correct solution. Using odeint integration schemes for modular systems will be discussed elsewhere.
 
 ### The Body class
