@@ -6,6 +6,9 @@ This approach is extremely powerful when designing large, modular simulations.
 
 This code is also in the examples folder of the Ascent repository: modular-spring-damper
 
+> **Important**
+> When solving modular systems, odeint systems cannot be used without copying the state vector within the simulation loop. Do not simply swap an Ascent integrator with an odeint integrator, as the odeint integrator will not get the correct solution. Using odeint integration schemes for modular systems will be discussed elsewhere.
+
 ### The Body class
 The `asc::state_t` is by default a `std::vector<double>`, it can easily be redefined to `std::vector<float>` or to another container such as `std::deque<double>`. However, changing the container from a vector will affect design choices and speed.
 
