@@ -9,7 +9,7 @@ The `asc::state_t` is by default a `std::vector<double>`, it can easily be redef
 
 The `state` input to the Body class is the entire state of all parameters to be integrated.
 
-An `asc::Param` is a single parameter within the state. It contains a reference to an element within the `std::vector`, which means that the state vector must have enough memory reserved at the time of initializing all `asc::Params`.
+An `asc::Param` is a single parameter within the state. It contains a reference to an element within the `std::vector`, which means that the state vector must have enough memory reserved at the time of initializing all `asc::Params`. If the vector reallocates, then all the `asc::Param`s will become invalid. In most cases it is recommended to use the `reserve` method to reserve a large amount of memory and therefore avoid reallocation. Use `reserve` and not `resize` because `resize` will allocate memory.
 
 ``` C++
 struct Body
@@ -34,3 +34,9 @@ struct Body
    }
 };
 ```
+
+`D` is the derivative state vector.
+
+The code `s(D) = v;` is assigning velocity to the derivative of position.
+
+The code `v(D) = f / m` is assigning force / mass to the derivative of velocity (i.e. acceleration).
