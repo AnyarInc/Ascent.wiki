@@ -1,4 +1,4 @@
-The Ascent repository includes an examples project that can be built with CMake, or easily copy and paste the code into your own project.
+Note: the Ascent repository includes an examples project that can be built with CMake, or easily copy and paste the code into your own project.
 
 ### [Performance Comparison With Boost's odeint](wiki/odeint-Comparison)
 ### [Single Systems](wiki/Single-Systems)
