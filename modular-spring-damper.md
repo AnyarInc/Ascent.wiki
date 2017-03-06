@@ -40,3 +40,59 @@ struct Body
 The code `s(D) = v;` is assigning velocity to the derivative of position.
 
 The code `v(D) = f / m` is assigning force / mass to the derivative of velocity (i.e. acceleration).
+
+### The Damper class
+The Damper class takes references to two bodies. Note that the damper becomes invalid if the bodies are destroyed.
+
+Even though the Damper doesn't require state, derivative, or time input to its update (overloaded access operator) method, we still use the same input syntax. This is not required, but it helps when writing generic callers. This simplifies writing interface code Ascent's scripting (via ChaiScript).
+
+``` C++
+struct Damper
+{
+   Damper(Body& b0, Body& b1) : b0(b0), b1(b1) {}
+
+   Body& b0;
+   Body& b1;
+
+   double dv{}; // velocity difference
+   double c{}; // damping coefficient
+   double f{}; // force
+
+   void operator()(const asc::state_t&, asc::state_t&, const double)
+   {
+      dv = b0.v - b1.v;
+      f = c*dv;
+
+      b0.f -= f;
+      b1.f += f;
+   }
+};
+```
+
+### The Spring class
+``` C++
+struct Spring
+{
+   Spring(Body& b0, Body& b1) : b0(b0), b1(b1)
+   {
+      l0 = b1.s - b0.s;
+   }
+
+   Body& b0;
+   Body& b1;
+
+   double l0{}; // initial spring length (distance between masses)
+   double ds{}; // spring compression/extension
+   double k{}; // spring coefficient
+   double f{}; // force
+
+   void operator()(const asc::state_t&, asc::state_t&, const double)
+   {
+      ds = l0 + b0.s - b1.s;
+      f = k*ds;
+
+      b0.f -= f;
+      b1.f += f;
+   }
+};
+```
