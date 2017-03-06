@@ -2,6 +2,8 @@ Modular Mass-Spring-Damper
 
 By building these components in a modular manner, we can assemble any number of masses, springs, and dampers and solve the system without the need of matrix methods and state-space modeling.
 
+This approach is extremely powerful when designing large, modular simulations.
+
 This code is also in the examples folder of the Ascent repository: modular-spring-damper
 
 ### The Body class
@@ -95,4 +97,50 @@ struct Spring
       b1.f += f;
    }
 };
+```
+### Setup and Run
+``` C++
+using namespace asc;
+
+int main()
+{
+   state_t x;
+   x.reserve(100); // We reserve more space than necessary, but Ascent will only allocate what is needed
+   double t = 0.0;
+   double dt = 0.01;
+   double t_end = 1.5;
+
+   Body b0(x);
+   Body b1(x);
+   b1.m = 1.0;
+   b1.s = 1.0;
+   b1.v = 40.0;
+
+   Spring spring(b0, b1);
+   spring.k = 2000.0;
+
+   Damper damper(b0, b1);
+   damper.c = 5.0;
+
+   RK4 integrator;
+   Recorder recorder;
+
+   auto system = [&](const asc::state_t& x, asc::state_t& D, const double t)
+   {
+      // We must run the spring and damper before the body in order to accumulate forces
+      spring(x, D, t);
+      damper(x, D, t);
+      b1(x, D, t);
+   };
+
+   while (t < t_end)
+   {
+      recorder({ t, b1.s });
+      integrator(system, x, t, dt);
+   }
+
+   recorder.csv("spring-damper", { "t", "b1 position" });
+
+   return 0;
+}
 ```
