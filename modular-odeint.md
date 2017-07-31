@@ -1,3 +1,7 @@
+### Running modular systems of ODEs with boost's odeint as the integration engine
+
+Necessary changes to use odeint are commented with stars (***)
+
 ``` C++
 #include "Damper.h"
 #include "Spring.h"
@@ -33,7 +37,7 @@ int main()
    auto system = [&](const asc::state_t& xs, asc::state_t& D, const double t)
    {
       // We must run the spring and damper before the body in order to accumulate forces
-      x = xs;
+      x = xs; // *** We must copy the internal integrator's state (xs) to the global state (x) so that parameters such as body position and velocity are updated properly
       spring(x, D, t);
       damper(x, D, t);
       b1(x, D, t);
@@ -43,9 +47,9 @@ int main()
    while (t < t_end)
    {
       recorder({ t, b1.s });
-      x0 = x;
+      x0 = x; // *** We must copy to an initialization state because the integrator will change the passed in state
       integrator.do_step(system, x0, t, dt);
-      t += dt;
+      t += dt; // *** odeint requires the time to be updated here
    }
 
    recorder.csv("spring-damper", { "t", "b1 position" });
