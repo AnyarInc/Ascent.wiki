@@ -30,7 +30,6 @@ int main()
    Damper damper(b0, b1);
    damper.c = 5.0;
 
-   //RK4 integrator;
    boost::numeric::odeint::runge_kutta4<asc::state_t> integrator;
    Recorder recorder;
 
