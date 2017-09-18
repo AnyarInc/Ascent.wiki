@@ -4,3 +4,4 @@ Note: the Ascent repository includes an examples project that can be built with 
 ### [Single Systems](wiki/Single-Systems)
 ### [Modular Systems](wiki/modular-spring-damper)
 ### [Modular Systems with odeint](wiki/modular-odeint)
+### [Sampling](sampling)
