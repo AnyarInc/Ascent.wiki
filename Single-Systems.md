@@ -109,3 +109,6 @@ int main()
    return 0;
 }
 ```
+
+### 3D Plot of Results:
+[[https://github.com/AnyarInc/Ascent/wiki/graphics/Lorenz.PNG]]
