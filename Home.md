@@ -5,4 +5,4 @@ Note: the Ascent repository includes an examples project that can be built with 
 ### [Modular Systems](wiki/modular-spring-damper)
 ### [Modular Systems with odeint](wiki/modular-odeint)
 ### [Sampling](sampling)
-### [Simulation Loop (Virtual Functions)](wiki/simulation-loop)
+### [Simulation Loop (Virtual Functions)](wiki/modular-simulation-loop-(virtual-functions))
