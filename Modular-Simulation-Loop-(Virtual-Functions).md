@@ -55,6 +55,7 @@ A numerical integrator calls the following each substep:
 operator()
 apply
 propagate
-postprop```
+postprop
+```
 > There can be multiple substeps per integration step.
 
