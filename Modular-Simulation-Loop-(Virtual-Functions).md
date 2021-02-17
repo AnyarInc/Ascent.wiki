@@ -32,6 +32,7 @@ The function operator is used for derivative accumulations. For example, computi
 ## Apply
 The `apply` function is used to apply accumulated derivative computations (such as forces) prior to numerical integration (or propagation).
 > `apply` is called after `operator()` one or more times per numerical integration step.
+
 > Note: Some simply systems can apply within `operator()`, however generically handling multiple accumulating modules on another module requires the proper use of `apply`.
 
 ##
