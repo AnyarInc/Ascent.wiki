@@ -17,3 +17,16 @@ Ascent does not provide a modular simulator class, but rather provides the struc
 
 > By default these functions do nothing (except for propagate) and therefore not all must be implemented to build a working simulation engine.
 
+## Link
+The `link` function is meant to connect various modules together (link them). Often pointers are used, and valid pointers to other modules may be needed prior to initialization.
+> `link` should be called once per module
+
+## Init
+The `init` function is meant for initialization code once the modules to be run are linked.
+> `init` should be called once per module
+
+## Function operator (`operator()`)
+The function operator is used for derivative accumulations. For example, computing and accumulating forces on a mass. For most systems the bulk of the computational code will exist within this function.
+> `operator()` will be called one or more times per numerical integration step. For example an Runge Kutta 4th order solver will call this four times.
+
+
