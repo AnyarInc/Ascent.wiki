@@ -27,6 +27,11 @@ The `init` function is meant for initialization code once the modules to be run 
 
 ## Function operator (`operator()`)
 The function operator is used for derivative accumulations. For example, computing and accumulating forces on a mass. For most systems the bulk of the computational code will exist within this function.
-> `operator()` will be called one or more times per numerical integration step. For example an Runge Kutta 4th order solver will call this four times.
+> `operator()` will be called one or more times per numerical integration step. For example a Runge Kutta 4th order solver will call this four times.
 
+## Apply
+The `apply` function is used to apply accumulated derivative computations (such as forces) prior to numerical integration (or propagation).
+> `apply` is called after `operator()` one or more times per numerical integration step.
+> Note: Some simply systems can apply within `operator()`, however generically handling multiple accumulating modules on another module requires the proper use of `apply`.
 
+##
